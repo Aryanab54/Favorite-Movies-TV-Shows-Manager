@@ -1,0 +1,15 @@
+{
+  "name": "favorite-movies-tv-manager",
+  "version": "1.0.0",
+  "description": "Full-stack application for managing favorite movies and TV shows",
+  "scripts": {
+    "test-connection": "node test-connection.js",
+    "dev:backend": "cd \"backend \" && npm run dev",
+    "dev:frontend": "cd frontend && npm run dev",
+    "setup:backend": "cd \"backend \" && npm install && npm run db:generate && npm run db:push && npm run db:seed",
+    "setup:frontend": "cd frontend && npm install"
+  },
+  "devDependencies": {
+    "axios": "^1.6.0"
+  }
+}

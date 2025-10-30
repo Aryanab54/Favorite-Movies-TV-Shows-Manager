@@ -1,0 +1,43 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        Int      @id @default(autoincrement())
+  email     String   @unique @db.VarChar(255)
+  password  String   @db.VarChar(255)
+  name      String   @db.VarChar(255)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  entries   Entry[]
+
+  @@map("users")
+}
+
+model Entry {
+  id        Int      @id @default(autoincrement())
+  title     String   @db.VarChar(255)
+  type      EntryType
+  director  String   @db.VarChar(255)
+  budget    String   @db.VarChar(100)
+  location  String   @db.VarChar(255)
+  duration  String   @db.VarChar(100)
+  year      String   @db.VarChar(50)
+  poster    String?  @db.VarChar(500)
+  userId    Int
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@map("entries")
+}
+
+enum EntryType {
+  MOVIE
+  TV_SHOW
+}
